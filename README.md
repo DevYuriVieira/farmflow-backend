@@ -11,7 +11,7 @@
 [![Keycloak](https://img.shields.io/badge/Keycloak-26.1%20OIDC-blue?logo=keycloak&logoColor=white)](https://www.keycloak.org/)
 [![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-W3C%20Tracing-000000?logo=opentelemetry&logoColor=white)](https://opentelemetry.io/)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
-[![Tests](https://img.shields.io/badge/Tests-411%2B%20Passing-brightgreen?logo=junit5&logoColor=white)](#23-automated-testing-strategy)
+[![Tests](https://img.shields.io/badge/Tests-445%20Passing-brightgreen?logo=junit5&logoColor=white)](#23-automated-testing-strategy)
 [![Flyway](https://img.shields.io/badge/Flyway-V1--V21%20Hardened-CC0202?logo=flyway&logoColor=white)](#7-postgresql-17--persistence)
 [![Trivy Scan](https://img.shields.io/badge/Trivy%20Scan-Passed%20(Zero%20CVEs)-brightgreen?logo=aquasec&logoColor=white)](#23-automated-testing-strategy)
 [![CI Pipeline](https://github.com/DevYuriVieira/farmflow-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/DevYuriVieira/farmflow-backend/actions/workflows/ci.yml)
@@ -53,11 +53,11 @@
 | **Error Handling** | RFC 9457 `ProblemDetails` with zero database credential, SQL syntax, or internal stack trace leakage |
 | **Runtime Rate Defense** | In-process fixed-window rate limiter (60 req/min) returning RFC 9457 (HTTP 429) & `Retry-After: 60` |
 | **SRE & Observability** | SLOs & Error Budgets (with automated Feature Freeze policy) + Micrometer custom gauges (`farmflow.outbox.oldest.message.age.seconds`, DLQ backlog) + Prometheus alerts |
-| **Automated Testing** | **411+ automated tests** (Unit, 100 Virtual Threads Concurrency Stress, Multi-Pod Chaos, ArchUnit, Contract, Resilience, and Integration) |
+| **Automated Testing** | **445 automated tests** (Unit, 100 Virtual Threads Concurrency Stress, Multi-Pod Chaos, ArchUnit, Contract, Resilience, and Integration) |
 | **Quality Gates** | **JaCoCo Quality Gate** (Enforced $\ge 65\%$ instructions in CI / Observed $\sim 71\%$ instructions, $\sim 73\%$ lines, $\sim 84\%$ domain) + **PITest Mutation Testing** ($\ge 80\%$) + **Trivy Vulnerability Scan** (Zero CVEs) + **ArchUnit** (13 rules) |
 | **Containerization** | Multi-stage Dockerfile (non-root UID 10001) + Modular Compose Profiles (`all-services`, `core`, `supply`, `machinery`, `iot`) |
 | **Engineering Tooling** | 100% offline local semantic code search in Python (LanceDB + SentenceTransformers `all-MiniLM-L6-v2`) for Java and ADRs |
-| **Load Testing & Automation** | k6 in JavaScript (ES6 `auth-helper.js` with Keycloak OIDC token acquisition) + PowerShell runner (2,450 req/s sustained, zero 5xx) |
+| **Load Testing & Automation** | k6 in JavaScript (ES6 `auth-helper.js` with Keycloak OIDC token acquisition) + PowerShell runner (~845 req/s in-memory HTTP, 780.50 req/s RateLimit burst, ~293.33 req/s sustained transactional writes, zero 5xx) |
 
 ---
 
@@ -1009,18 +1009,18 @@ farmflow-backend/
 │   │       ├── contracts/            # JSON Schema v7 contracts for CloudEvents
 │   │       └── db/migration/         # Flyway migrations V1 through V17
 │   └── test/
-│       └── java/com/farmflow/        # 411 automated test suites across all layers
+│       └── java/com/farmflow/        # 445 automated tests across all layers
 ```
 
 ---
 
 ## 23. Automated Testing Strategy
 
-FarmFlow maintains **411 automated tests** executing with 100% success rate in CI:
+FarmFlow maintains **445 automated tests** executing with 100% success rate in CI:
 
 ```text
 Suite Execution Summary:
-  Total Test Cases: 411
+  Total Test Cases: 445
   Failures: 0
   Errors: 0
   Skipped: 5 (Conditional Testcontainers fallback)
@@ -1110,7 +1110,7 @@ docker compose -f docker-compose.microservices.yml --profile all-services up --b
 
 ### 3. Run Automated Tests:
 ```bash
-# Run all 411 automated tests
+# Run all 445 automated tests
 ./mvnw clean test
 
 # Run tests with JaCoCo verification
@@ -1319,11 +1319,11 @@ Empirical load benchmarks directed at transactional write endpoints (`POST /acti
 | **Tratamento de Falhas** | RFC 9457 `ProblemDetails` sanitizado com mascaramento total de credenciais, sintaxe SQL e stack traces |
 | **Proteção de Runtime** | Limitador de taxa local Fixed Window (60 req/min) respondendo RFC 9457 (HTTP 429) & `Retry-After: 60` |
 | **SRE & Observabilidade** | SLOs & Error Budgets formais (com congelamento automático de deploys < 20%) + Métricas Micrometer de lag/DLQ + Alertas Prometheus |
-| **Testes Automatizados** | **411+ testes automatizados** (Unidade, Estresse sob 100 Virtual Threads, Caos Multi-Pod, ArchUnit, Contratos, Resiliência e Integração) |
+| **Testes Automatizados** | **445 testes automatizados** (Unidade, Estresse sob 100 Virtual Threads, Caos Multi-Pod, ArchUnit, Contratos, Resiliência e Integração) |
 | **Quality Gates** | **JaCoCo Quality Gate** (Enforçado $\ge 65\%$ de instruções no CI / Aferido $\sim 71\%$ de instruções, $\sim 73\%$ de linhas, $\sim 84\%$ no domínio) + **PITest Mutation Testing** ($\ge 80\%$) + **Trivy Vulnerability Scan** (Zero CVEs) + **ArchUnit** (13 regras) |
 | **Containerização** | Dockerfile multi-stage com usuário não-root (UID 10001) + Perfis modulares Compose (`all-services`, `core`, `supply`, `machinery`, `iot`) |
 | **Ferramentas de Engenharia** | Busca semântica local 100% offline em Python (LanceDB + SentenceTransformers `all-MiniLM-L6-v2`) para código Java e ADRs |
-| **Testes de Carga & Automação** | k6 em JavaScript (ES6 `auth-helper.js` com aquisição de token Keycloak OIDC via Password Grant) + runner PowerShell (2.450 req/s sustentadas e zero 5xx) |
+| **Testes de Carga & Automação** | k6 em JavaScript (ES6 `auth-helper.js` com aquisição de token Keycloak OIDC via Password Grant) + runner PowerShell (~845 req/s HTTP in-memory, 780,50 req/s RateLimit burst, ~293,33 req/s escrita transacional sustentada e zero 5xx) |
 
 ---
 
@@ -2260,18 +2260,18 @@ farmflow-backend/
 │   │       ├── contracts/            # Contratos JSON Schema v7 para CloudEvents
 │   │       └── db/migration/         # Migrações Flyway V1 a V17
 │   └── test/
-│       └── java/com/farmflow/        # 411 testes automatizados em todas as camadas
+│       └── java/com/farmflow/        # 445 testes automatizados em todas as camadas
 ```
 
 ---
 
 ## 23. Estratégia de Testes Automatizados (Testing)
 
-O FarmFlow possui **411 testes automatizados** com 100% de aprovação:
+O FarmFlow possui **445 testes automatizados** com 100% de aprovação:
 
 ```text
 Resultados da Suíte de Testes:
-  Total de Casos de Teste: 411
+  Total de Casos de Teste: 445
   Falhas: 0
   Erros: 0
   Ignorados: 5 (Fallback condicional de Testcontainers)
@@ -2361,7 +2361,7 @@ docker compose -f docker-compose.microservices.yml --profile all-services up --b
 
 ### 3. Execução dos Testes Automatizados:
 ```bash
-# Executar todos os 411 testes automatizados
+# Executar todos os 445 testes automatizados
 ./mvnw clean test
 
 # Executar suíte completa com validação JaCoCo
