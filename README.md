@@ -35,7 +35,7 @@
 |---|---|
 | **Architecture** | Clean Architecture + Domain-Driven Design (DDD) with strict context boundaries & CloudEvents |
 | **Runtime & Platform** | Java 21 LTS with **Project Loom Virtual Threads** (`spring.threads.virtual.enabled=true`) |
-| **Framework Ecosystem** | Spring Boot 4.1.1 (Spring MVC, Spring Data JPA, Spring Security 6, Spring AMQP) |
+| **Framework Ecosystem** | Spring Boot 4.1.1 (Spring MVC, Spring Data JPA, Spring Security 7, Spring AMQP) |
 | **Data Persistence** | PostgreSQL 17/18 with **Declarative Range Time-Series Partitioning**, **Fail-Closed RLS (`FORCE ROW LEVEL SECURITY`)**, and **BRIN Indexes** (pruning eliminates 12/13 partitions with 0.026ms overhead) |
 | **ORM & Schema Migrations** | Hibernate 7 + PostgreSQL JDBC Driver + **Flyway Migrations (V1 through V21)** with CI-automated `search_path` security audit on `pg_proc` |
 | **Asynchronous Messaging** | RabbitMQ 3.x with Topic Exchanges, Alternate Exchanges, Dead-Letter Exchanges & TTL retries |
