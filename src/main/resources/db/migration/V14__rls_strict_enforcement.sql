@@ -6,7 +6,7 @@ BEGIN
     DROP POLICY IF EXISTS activities_tenant_isolation ON activities;
     DROP POLICY IF EXISTS inventory_tenant_isolation ON inventory_items;
     DROP POLICY IF EXISTS machinery_tenant_isolation ON machinery;
-    DROP POLICY IF EXISTS pest_records_tenant_isolation ON pest_records;
+    DROP POLICY IF EXISTS pest_records_tenant_isolation ON pest_scouting_records;
     DROP POLICY IF EXISTS telemetry_tenant_isolation ON telemetry_readings;
 
     -- Force RLS even for table owners to avoid accidental bypass
@@ -25,8 +25,8 @@ BEGIN
     ALTER TABLE machinery ENABLE ROW LEVEL SECURITY;
     ALTER TABLE machinery FORCE ROW LEVEL SECURITY;
 
-    ALTER TABLE pest_records ENABLE ROW LEVEL SECURITY;
-    ALTER TABLE pest_records FORCE ROW LEVEL SECURITY;
+    ALTER TABLE pest_scouting_records ENABLE ROW LEVEL SECURITY;
+    ALTER TABLE pest_scouting_records FORCE ROW LEVEL SECURITY;
 
     ALTER TABLE telemetry_readings ENABLE ROW LEVEL SECURITY;
     ALTER TABLE telemetry_readings FORCE ROW LEVEL SECURITY;
@@ -68,7 +68,7 @@ BEGIN
         WITH CHECK (farm_id = NULLIF(current_setting('app.current_farm_id', true), ''));
 
     -- 6. Pest Records: isolated by farm_id
-    CREATE POLICY pest_records_tenant_isolation ON pest_records
+    CREATE POLICY pest_records_tenant_isolation ON pest_scouting_records
         FOR ALL
         USING (farm_id = NULLIF(current_setting('app.current_farm_id', true), ''))
         WITH CHECK (farm_id = NULLIF(current_setting('app.current_farm_id', true), ''));

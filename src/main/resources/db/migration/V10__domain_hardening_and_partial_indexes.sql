@@ -41,6 +41,6 @@ BEGIN
         SELECT 1 FROM pg_constraint WHERE conname = 'chk_machinery_hours_non_negative'
     ) THEN
         ALTER TABLE machinery
-            ADD CONSTRAINT chk_machinery_hours_non_negative CHECK (total_hours >= 0);
+            ADD CONSTRAINT chk_machinery_hours_non_negative CHECK (operating_hours >= 0);
     END IF;
 END $$;

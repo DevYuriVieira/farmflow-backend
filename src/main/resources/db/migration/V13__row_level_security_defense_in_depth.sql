@@ -5,7 +5,7 @@ BEGIN
     ALTER TABLE activities ENABLE ROW LEVEL SECURITY;
     ALTER TABLE inventory_items ENABLE ROW LEVEL SECURITY;
     ALTER TABLE machinery ENABLE ROW LEVEL SECURITY;
-    ALTER TABLE pest_records ENABLE ROW LEVEL SECURITY;
+    ALTER TABLE pest_scouting_records ENABLE ROW LEVEL SECURITY;
     ALTER TABLE telemetry_readings ENABLE ROW LEVEL SECURITY;
 
     IF NOT EXISTS (
@@ -69,9 +69,9 @@ BEGIN
     END IF;
 
     IF NOT EXISTS (
-        SELECT 1 FROM pg_policies WHERE policyname = 'pest_records_tenant_isolation' AND tablename = 'pest_records'
+        SELECT 1 FROM pg_policies WHERE policyname = 'pest_records_tenant_isolation' AND tablename = 'pest_scouting_records'
     ) THEN
-        CREATE POLICY pest_records_tenant_isolation ON pest_records
+        CREATE POLICY pest_records_tenant_isolation ON pest_scouting_records
             FOR ALL
             USING (
                 NULLIF(current_setting('app.current_farm_id', true), '') IS NULL
